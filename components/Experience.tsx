@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 
 export default function Experience() {
@@ -6,6 +7,7 @@ export default function Experience() {
       company: "SAE Digital Akademi",
       role: "Web Developer (Internship / Magang)",
       period: "Februari 2026 – April 2026",
+      logo: "/sae-logo.jpg",
       description:
         "Bertanggung jawab mengembangkan sistem manajemen proyek kolaboratif berbasis web 'WorkNest' yang dirancang khusus untuk mempermudah alokasi pekerjaan, penentuan prioritas tugas, dan pemantauan progres tim secara terstruktur di SAE Digital Akademi.",
       achievements: [
@@ -38,16 +40,30 @@ export default function Experience() {
               <div className="absolute left-4 sm:left-1/2 transform -translate-x-1/2 w-6 h-6 rounded-full bg-amber-500 border-4 border-white shadow-md z-10"></div>
 
               {/* Timeline Content Box */}
-              <div className="w-full sm:w-1/2 pl-12 sm:pl-0 sm:pr-10 sm:text-right">
-                <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-2">
+              <div className="w-full sm:w-1/2 pl-12 sm:pl-0 sm:pr-10 sm:text-right flex flex-col items-start sm:items-end">
+                <span className="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold mb-3">
                   {exp.period}
                 </span>
-                <h3 className="text-2xl font-extrabold text-slate-900">{exp.company}</h3>
-                <p className="text-base font-semibold text-amber-600 mb-3">{exp.role}</p>
+
+                {/* Company Logo & Name Header */}
+                <div className="flex items-center gap-3 mb-2 flex-row-reverse sm:flex-row">
+                  <div className="text-left sm:text-right">
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">{exp.company}</h3>
+                    <p className="text-sm font-semibold text-amber-600">{exp.role}</p>
+                  </div>
+                  <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden bg-white p-1 border border-slate-200 shadow-md shrink-0 group hover:scale-105 transition-transform">
+                    <Image
+                      src={exp.logo}
+                      alt={`${exp.company} Logo`}
+                      fill
+                      className="object-cover rounded-lg"
+                    />
+                  </div>
+                </div>
               </div>
 
               <div className="w-full sm:w-1/2 pl-12 sm:pl-10 mt-2 sm:mt-0">
-                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-sm">
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-sm hover:shadow-md transition-shadow">
                   <p className="text-slate-600 text-sm leading-relaxed mb-4">
                     {exp.description}
                   </p>
