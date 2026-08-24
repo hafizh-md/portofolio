@@ -9,7 +9,7 @@ export default function Experience() {
       description:
         "Bertanggung jawab mengembangkan sistem manajemen proyek kolaboratif berbasis web 'WorkNest' yang dirancang khusus untuk mempermudah alokasi pekerjaan, penentuan prioritas tugas, dan pemantauan progres tim secara terstruktur di SAE Digital Akademi.",
       achievements: [
-        "Mengembangkan platform WorkNest (Trello-like board sistem)",
+        "Mengembangkan platform Worknest (Trello-like board sistem)",
         "Merancang sistem penentuan prioritas & delegasi tugas tim",
         "Mengoptimalkan koordinasi kolaboratif antar-anggota tim SAE Akademi"
       ]
