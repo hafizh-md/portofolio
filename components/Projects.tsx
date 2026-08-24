@@ -4,7 +4,7 @@ import { CheckCircle2, ExternalLink, Lock } from "lucide-react";
 export default function Projects() {
   const projects = [
     {
-      title: "WorkNest – SAE Digital Akademi",
+      title: "Worknest – SAE Digital Akademi",
       category: "Collaborative Project Management",
       description:
         "Sistem manajemen proyek kolaboratif berbasis web yang dikembangkan untuk SAE Digital Akademi dengan konsep yang serupa dengan platform seperti Trello. Sistem ini dirancang untuk membantu tim dalam mengelola proyek, membagi tugas, menentukan prioritas pekerjaan, serta memantau progres tugas secara terstruktur dalam satu platform.",

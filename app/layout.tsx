@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Portofolio Web Developer - Muhammad Hafizh",
-  description: "Portofolio Web Developer berpengalaman merancang WorkNest dan LMS Sekolah.",
+  description: "Portofolio Web Developer berpengalaman merancang Worknest dan LMS Sekolah.",
 };
 
 export default function RootLayout({

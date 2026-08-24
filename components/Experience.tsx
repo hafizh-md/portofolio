@@ -9,7 +9,7 @@ export default function Experience() {
       period: "Februari 2026 – April 2026",
       logo: "/sae-logo.png",
       description:
-        "Bertanggung jawab mengembangkan sistem manajemen proyek kolaboratif berbasis web 'WorkNest' yang dirancang khusus untuk mempermudah alokasi pekerjaan, penentuan prioritas tugas, dan pemantauan progres tim secara terstruktur di SAE Digital Akademi.",
+        "Bertanggung jawab mengembangkan sistem manajemen proyek kolaboratif berbasis web 'Worknest' yang dirancang khusus untuk mempermudah alokasi pekerjaan, penentuan prioritas tugas, dan pemantauan progres tim secara terstruktur di SAE Digital Akademi.",
       achievements: [
         "Mengembangkan platform Worknest (Trello-like board sistem)",
         "Merancang sistem penentuan prioritas & delegasi tugas tim",
