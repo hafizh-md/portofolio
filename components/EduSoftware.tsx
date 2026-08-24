@@ -1,95 +1,189 @@
 "use client";
 
+import {
+  SiFigma,
+  SiXampp,
+  SiLaravel,
+  SiPhp,
+  SiJavascript,
+  SiMysql,
+  SiTailwindcss,
+  SiGit
+} from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
+import { GraduationCap, Award, Wrench } from "lucide-react";
+
 export default function EduSoftware() {
   const softwareList = [
     {
-      name: "Figma",
-      color: "bg-[#F24E1E] text-white",
-      svg: (
-        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M8 24c2.208 0 4-1.792 4-4v-4H8c-2.208 0-4 1.792-4 4s1.792 4 4 4zm0-20C5.792 4 4 5.792 4 8s1.792 4 4 4h4V4H8zM16 4c-2.208 0-4 1.792-4 4v4h4c2.208 0 4-1.792 4-4s-1.792-4-4-4zm-4 8c0 2.208 1.792 4 4 4s4-1.792 4-4-1.792-4-4-4h-4v4z" />
-        </svg>
-      )
-    },
-    {
       name: "VS Code",
-      color: "bg-[#007ACC] text-white",
-      svg: (
-        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.12a.999.999 0 0 0-1.276.084L.277 7.42a1.002 1.002 0 0 0 .041 1.472l4.17 3.65-4.17 3.65a1.002 1.002 0 0 0-.041 1.472l1.372 1.326a.999.999 0 0 0 1.276.084l4.12-3.12 9.46 8.63a1.49 1.49 0 0 0 1.705.29l4.94-2.377A1.5 1.5 0 0 0 24 21.26V2.74a1.5 1.5 0 0 0-.85-1.353zm-6.65 15.545l-7.39-5.632 7.39-5.632v11.264z" />
-        </svg>
-      )
+      category: "IDE & Editor",
+      icon: VscVscode,
+      brandColor: "#007ACC",
+      bgGradient: "from-sky-500/10 to-blue-500/5",
+      borderColor: "hover:border-[#007ACC]",
+      glowColor: "hover:shadow-[#007ACC]/25"
     },
     {
-      name: "XAMPP",
-      color: "bg-[#FB7A24] text-white",
-      svg: (
-        <span className="font-extrabold text-xs tracking-tighter uppercase font-mono">
-          XAMPP
-        </span>
-      )
+      name: "Figma",
+      category: "UI/UX Design",
+      icon: SiFigma,
+      brandColor: "#F24E1E",
+      bgGradient: "from-orange-500/10 to-rose-500/5",
+      borderColor: "hover:border-[#F24E1E]",
+      glowColor: "hover:shadow-[#F24E1E]/25"
     },
     {
       name: "Laravel",
-      color: "bg-[#FF2D20] text-white",
-      svg: (
-        <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M.647 3.513L11.353 9.69v11.96L.647 15.474V3.513zm22.706 0L12.647 9.69v11.96l10.706-6.177V3.513zm-11.353.475l9.53-5.5L12 3.988l-9.53-5.5 9.53 5.5z" />
-        </svg>
-      )
+      category: "PHP Framework",
+      icon: SiLaravel,
+      brandColor: "#FF2D20",
+      bgGradient: "from-red-500/10 to-rose-500/5",
+      borderColor: "hover:border-[#FF2D20]",
+      glowColor: "hover:shadow-[#FF2D20]/25"
     },
     {
       name: "PHP",
-      color: "bg-[#777BB4] text-white",
-      svg: (
-        <span className="font-black text-xs tracking-tighter uppercase font-sans">
-          PHP
-        </span>
-      )
+      category: "Backend Language",
+      icon: SiPhp,
+      brandColor: "#777BB4",
+      bgGradient: "from-indigo-500/10 to-purple-500/5",
+      borderColor: "hover:border-[#777BB4]",
+      glowColor: "hover:shadow-[#777BB4]/25"
     },
     {
       name: "JavaScript",
-      color: "bg-[#F7DF1E] text-slate-900",
-      svg: (
-        <span className="font-black text-sm tracking-tighter uppercase font-mono">
-          JS
-        </span>
-      )
+      category: "Programming Language",
+      icon: SiJavascript,
+      brandColor: "#F7DF1E",
+      bgGradient: "from-yellow-500/10 to-amber-500/5",
+      iconColor: "#D6BA00",
+      borderColor: "hover:border-[#F7DF1E]",
+      glowColor: "hover:shadow-[#F7DF1E]/25"
+    },
+    {
+      name: "XAMPP",
+      category: "Local Web Server",
+      icon: SiXampp,
+      brandColor: "#FB7A24",
+      bgGradient: "from-amber-500/10 to-orange-500/5",
+      borderColor: "hover:border-[#FB7A24]",
+      glowColor: "hover:shadow-[#FB7A24]/25"
+    },
+    {
+      name: "MySQL",
+      category: "Database System",
+      icon: SiMysql,
+      brandColor: "#4479A1",
+      bgGradient: "from-cyan-500/10 to-blue-500/5",
+      borderColor: "hover:border-[#4479A1]",
+      glowColor: "hover:shadow-[#4479A1]/25"
+    },
+    {
+      name: "Tailwind CSS",
+      category: "Styling Framework",
+      icon: SiTailwindcss,
+      brandColor: "#06B6D4",
+      bgGradient: "from-teal-500/10 to-cyan-500/5",
+      borderColor: "hover:border-[#06B6D4]",
+      glowColor: "hover:shadow-[#06B6D4]/25"
+    },
+    {
+      name: "Git",
+      category: "Version Control",
+      icon: SiGit,
+      brandColor: "#F05032",
+      bgGradient: "from-orange-500/10 to-red-500/5",
+      borderColor: "hover:border-[#F05032]",
+      glowColor: "hover:shadow-[#F05032]/25"
     }
   ];
 
   return (
-    <section id="skills" className="py-12 md:py-16 border-b border-slate-200/80">
-      <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <section id="skills" className="py-16 md:py-24 border-b border-slate-200/80">
+      <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* EDUCATION SECTION */}
-        <div className="lg:col-span-6 space-y-2">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight uppercase">
-            EDUCATION
-          </h2>
-          <div className="pt-1">
-            <h3 className="text-lg md:text-xl font-bold text-slate-900 uppercase">
-              POLITEKNIK NEGERI MEDAN
-            </h3>
-            <p className="text-slate-600 font-medium text-sm md:text-base">
-              D3 Manajemen Informatika
-            </p>
+        <div className="lg:col-span-5 space-y-6">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <GraduationCap className="w-6 h-6 text-amber-500" />
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+                Pendidikan Formal
+              </span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">
+              EDUCATION
+            </h2>
+          </div>
+
+          <div className="relative p-6 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white shadow-xl overflow-hidden group border border-slate-700">
+            {/* Background Decorative Element */}
+            <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl group-hover:bg-amber-500/20 transition-all duration-500" />
+
+            <div className="flex items-start gap-4 relative z-10">
+              <div className="p-3 rounded-xl bg-amber-500/20 border border-amber-500/30 text-amber-400 shrink-0">
+                <Award className="w-7 h-7" />
+              </div>
+
+              <div className="space-y-1.5">
+                <span className="text-xs font-semibold text-amber-400 uppercase tracking-widest">
+                  Perguruan Tinggi Negeri
+                </span>
+                <h3 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
+                  POLITEKNIK NEGERI MEDAN
+                </h3>
+                <p className="text-amber-200 font-medium text-base">
+                  D3 Manajemen Informatika
+                </p>
+                <p className="text-slate-400 text-xs leading-relaxed pt-2 border-t border-slate-700/80">
+                  Fokus pada Pengembangan Perangkat Lunak, Manajemen Basis Data, Rekayasa Web, & Analisis Sistem Informasi.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* SOFTWARE SECTION */}
-        <div className="lg:col-span-6 space-y-3">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight uppercase">
-            SOFTWARE
-          </h2>
-          <div className="flex flex-wrap items-center gap-3 pt-1">
-            {softwareList.map((item, index) => (
-              <div
-                key={index}
-                title={item.name}
-                className={`w-11 h-11 md:w-12 md:h-12 rounded-xl flex items-center justify-center shadow-sm hover:scale-110 transition-transform ${item.color}`}>
-                {item.svg}
-              </div>
-            ))}
+        {/* SOFTWARE & TOOLS SECTION */}
+        <div className="lg:col-span-7 space-y-6">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <Wrench className="w-6 h-6 text-amber-500" />
+              <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+                Software & Tech Stack
+              </span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">
+              SOFTWARE & TOOLS
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            {softwareList.map((item, index) => {
+              const IconComponent = item.icon;
+              return (
+                <div
+                  key={index}
+                  className={`group relative p-4 rounded-xl border border-slate-200/90 bg-white hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 ${item.borderColor} ${item.glowColor}`}>
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`w-11 h-11 rounded-lg flex items-center justify-center bg-gradient-to-br ${item.bgGradient} transition-transform group-hover:scale-110 shrink-0`}>
+                      <IconComponent
+                        className="w-6 h-6"
+                        style={{ color: item.iconColor || item.brandColor }}
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h4 className="font-bold text-slate-800 text-sm tracking-tight truncate group-hover:text-slate-900">
+                        {item.name}
+                      </h4>
+                      <p className="text-[11px] text-slate-500 font-medium truncate">
+                        {item.category}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
