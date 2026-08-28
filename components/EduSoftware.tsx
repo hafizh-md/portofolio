@@ -13,11 +13,18 @@ import {
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 import { GraduationCap, Award, Wrench } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function EduSoftware() {
   const [activeTab, setActiveTab] = useState("All");
+  const { t } = useLanguage();
 
-  const categories = ["All", "Languages", "Frameworks", "Tools"];
+  const categories = [
+    { key: "All", label: t.eduSoftware.categories.all },
+    { key: "Languages", label: t.eduSoftware.categories.languages },
+    { key: "Frameworks", label: t.eduSoftware.categories.frameworks },
+    { key: "Tools", label: t.eduSoftware.categories.tools },
+  ];
 
   const softwareList = [
     {
@@ -126,11 +133,11 @@ export default function EduSoftware() {
             <div className="flex items-center gap-2 mb-2">
               <GraduationCap className="w-6 h-6 text-amber-500" />
               <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                Pendidikan Formal
+                {t.eduSoftware.eduBadge}
               </span>
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">
-              EDUCATION
+              {t.eduSoftware.eduTitle}
             </h2>
           </div>
 
@@ -145,16 +152,16 @@ export default function EduSoftware() {
 
               <div className="space-y-1.5">
                 <span className="text-xs font-semibold text-amber-400 uppercase tracking-widest">
-                  Perguruan Tinggi Negeri
+                  {t.eduSoftware.campusType}
                 </span>
                 <h3 className="text-xl md:text-2xl font-extrabold text-white tracking-tight">
-                  POLITEKNIK NEGERI MEDAN
+                  {t.eduSoftware.campusName}
                 </h3>
                 <p className="text-amber-200 font-medium text-base">
-                  D3 Manajemen Informatika
+                  {t.eduSoftware.major}
                 </p>
                 <p className="text-slate-400 text-xs leading-relaxed pt-2 border-t border-slate-700/80">
-                  Fokus pada Pengembangan Perangkat Lunak, Manajemen Basis Data, Rekayasa Web, & Analisis Sistem Informasi.
+                  {t.eduSoftware.eduDesc}
                 </p>
               </div>
             </div>
@@ -168,11 +175,11 @@ export default function EduSoftware() {
               <div className="flex items-center gap-2 mb-2">
                 <Wrench className="w-6 h-6 text-amber-500" />
                 <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                  Software & Tech Stack
+                  {t.eduSoftware.skillsBadge}
                 </span>
               </div>
               <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">
-                SOFTWARE & TOOLS
+                {t.eduSoftware.skillsTitle}
               </h2>
             </div>
 
@@ -180,14 +187,14 @@ export default function EduSoftware() {
             <div className="inline-flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/80">
               {categories.map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => setActiveTab(cat)}
+                  key={cat.key}
+                  onClick={() => setActiveTab(cat.key)}
                   className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 ${
-                    activeTab === cat
+                    activeTab === cat.key
                       ? "bg-slate-900 text-white shadow-sm"
                       : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
                   }`}>
-                  {cat}
+                  {cat.label}
                 </button>
               ))}
             </div>
@@ -195,7 +202,7 @@ export default function EduSoftware() {
 
           {/* Software Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-            {filteredSoftware.map((item, index) => {
+            {filteredSoftware.map((item) => {
               const IconComponent = item.icon;
               return (
                 <div
@@ -227,4 +234,3 @@ export default function EduSoftware() {
     </section>
   );
 }
-

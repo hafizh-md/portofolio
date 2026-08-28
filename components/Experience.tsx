@@ -1,20 +1,20 @@
+"use client";
+
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Experience() {
+  const { t } = useLanguage();
+
   const experiences = [
     {
       company: "SAE Digital Akademi",
-      role: "Web Developer (Internship / Magang)",
-      period: "Februari 2026 – April 2026",
+      role: t.experience.role,
+      period: t.experience.period,
       logo: "/sae-logo.png",
-      description:
-        "Bertanggung jawab mengembangkan sistem manajemen proyek kolaboratif berbasis web 'Worknest' yang dirancang khusus untuk mempermudah alokasi pekerjaan, penentuan prioritas tugas, dan pemantauan progres tim secara terstruktur di SAE Digital Akademi.",
-      achievements: [
-        "Mengembangkan platform Worknest (Trello-like board sistem)",
-        "Merancang sistem penentuan prioritas & delegasi tugas tim",
-        "Mengoptimalkan koordinasi kolaboratif antar-anggota tim SAE Akademi"
-      ]
+      description: t.experience.desc,
+      achievements: t.experience.achievements,
     }
   ];
 
@@ -22,10 +22,10 @@ export default function Experience() {
     <section id="experience" className="py-16 md:py-24 border-b border-slate-100">
       <div className="text-center mb-16">
         <h2 className="text-5xl sm:text-6xl md:text-7xl font-black text-amber-600 uppercase tracking-tight">
-          EXPERIENCES
+          {t.experience.title}
         </h2>
         <p className="text-slate-500 mt-2 text-base md:text-lg font-medium">
-          Pengalaman & Magang Industri
+          {t.experience.subtitle}
         </p>
       </div>
 

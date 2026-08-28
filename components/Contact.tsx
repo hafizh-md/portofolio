@@ -1,11 +1,16 @@
+"use client";
+
 import { Mail, MessageCircle } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Contact() {
+  const { t } = useLanguage();
+
   return (
-    <section id="contact" className="my-16 md:my-24">
+    <section id="contact" className="my-16 md:py-24">
       <div className="bg-gradient-to-r from-orange-500 via-amber-500 to-orange-500 p-8 md:p-14 rounded-3xl text-center shadow-xl text-white relative overflow-hidden">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-8">
-          Lets Work Together
+          {t.contact.title}
         </h2>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-10">
