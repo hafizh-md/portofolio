@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   SiFigma,
   SiXampp,
@@ -14,10 +15,15 @@ import { VscVscode } from "react-icons/vsc";
 import { GraduationCap, Award, Wrench } from "lucide-react";
 
 export default function EduSoftware() {
+  const [activeTab, setActiveTab] = useState("All");
+
+  const categories = ["All", "Languages", "Frameworks", "Tools"];
+
   const softwareList = [
     {
       name: "VS Code",
       category: "IDE & Editor",
+      type: "Tools",
       icon: VscVscode,
       brandColor: "#007ACC",
       bgGradient: "from-sky-500/10 to-blue-500/5",
@@ -27,6 +33,7 @@ export default function EduSoftware() {
     {
       name: "Figma",
       category: "UI/UX Design",
+      type: "Tools",
       icon: SiFigma,
       brandColor: "#F24E1E",
       bgGradient: "from-orange-500/10 to-rose-500/5",
@@ -36,6 +43,7 @@ export default function EduSoftware() {
     {
       name: "Laravel",
       category: "PHP Framework",
+      type: "Frameworks",
       icon: SiLaravel,
       brandColor: "#FF2D20",
       bgGradient: "from-red-500/10 to-rose-500/5",
@@ -45,6 +53,7 @@ export default function EduSoftware() {
     {
       name: "PHP",
       category: "Backend Language",
+      type: "Languages",
       icon: SiPhp,
       brandColor: "#777BB4",
       bgGradient: "from-indigo-500/10 to-purple-500/5",
@@ -54,6 +63,7 @@ export default function EduSoftware() {
     {
       name: "JavaScript",
       category: "Programming Language",
+      type: "Languages",
       icon: SiJavascript,
       brandColor: "#F7DF1E",
       bgGradient: "from-yellow-500/10 to-amber-500/5",
@@ -64,6 +74,7 @@ export default function EduSoftware() {
     {
       name: "XAMPP",
       category: "Local Web Server",
+      type: "Tools",
       icon: SiXampp,
       brandColor: "#FB7A24",
       bgGradient: "from-amber-500/10 to-orange-500/5",
@@ -73,6 +84,7 @@ export default function EduSoftware() {
     {
       name: "MySQL",
       category: "Database System",
+      type: "Tools",
       icon: SiMysql,
       brandColor: "#4479A1",
       bgGradient: "from-cyan-500/10 to-blue-500/5",
@@ -82,6 +94,7 @@ export default function EduSoftware() {
     {
       name: "Tailwind CSS",
       category: "Styling Framework",
+      type: "Frameworks",
       icon: SiTailwindcss,
       brandColor: "#06B6D4",
       bgGradient: "from-teal-500/10 to-cyan-500/5",
@@ -91,6 +104,7 @@ export default function EduSoftware() {
     {
       name: "Git",
       category: "Version Control",
+      type: "Tools",
       icon: SiGit,
       brandColor: "#F05032",
       bgGradient: "from-orange-500/10 to-red-500/5",
@@ -98,6 +112,10 @@ export default function EduSoftware() {
       glowColor: "hover:shadow-[#F05032]/25"
     }
   ];
+
+  const filteredSoftware = activeTab === "All"
+    ? softwareList
+    : softwareList.filter((item) => item.type === activeTab);
 
   return (
     <section id="skills" className="py-16 md:py-24 border-b border-slate-200/80">
@@ -145,25 +163,44 @@ export default function EduSoftware() {
 
         {/* SOFTWARE & TOOLS SECTION */}
         <div className="lg:col-span-7 space-y-6">
-          <div>
-            <div className="flex items-center gap-2 mb-2">
-              <Wrench className="w-6 h-6 text-amber-500" />
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                Software & Tech Stack
-              </span>
+          <div className="space-y-4">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <Wrench className="w-6 h-6 text-amber-500" />
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
+                  Software & Tech Stack
+                </span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">
+                SOFTWARE & TOOLS
+              </h2>
             </div>
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight uppercase">
-              SOFTWARE & TOOLS
-            </h2>
+
+            {/* Filter Buttons */}
+            <div className="inline-flex flex-wrap items-center gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200/80">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveTab(cat)}
+                  className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition-all duration-200 ${
+                    activeTab === cat
+                      ? "bg-slate-900 text-white shadow-sm"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-white/80"
+                  }`}>
+                  {cat}
+                </button>
+              ))}
+            </div>
           </div>
 
+          {/* Software Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-            {softwareList.map((item, index) => {
+            {filteredSoftware.map((item, index) => {
               const IconComponent = item.icon;
               return (
                 <div
-                  key={index}
-                  className={`group relative p-4 rounded-xl border border-slate-200/90 bg-white hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 ${item.borderColor} ${item.glowColor}`}>
+                  key={item.name}
+                  className={`group relative p-4 rounded-xl border border-slate-200/90 bg-white hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 ${item.borderColor} ${item.glowColor} animate-in fade-in zoom-in-95 duration-200`}>
                   <div className="flex items-center gap-3">
                     <div
                       className={`w-11 h-11 rounded-lg flex items-center justify-center bg-gradient-to-br ${item.bgGradient} transition-transform group-hover:scale-110 shrink-0`}>
@@ -190,3 +227,4 @@ export default function EduSoftware() {
     </section>
   );
 }
+
