@@ -9,7 +9,7 @@ export interface LanguageOption {
 }
 
 export const languages: LanguageOption[] = [
-  { code: "id", name: "Indonesian", nativeName: "Bahasa Indonesia", flag: "🇮🇩", dir: "ltr" },
+  { code: "id", name: "Indonesia", nativeName: "Bahasa Indonesia", flag: "🇮🇩", dir: "ltr" },
   { code: "en", name: "English", nativeName: "English", flag: "🇬🇧", dir: "ltr" },
   { code: "ar", name: "Arabic", nativeName: "العربية", flag: "🇸🇦", dir: "rtl" },
   { code: "es", name: "Spanish", nativeName: "Español", flag: "🇪🇸", dir: "ltr" },
@@ -29,11 +29,7 @@ export const translations = {
     },
     hero: {
       introBadge: "INTRODUCTION",
-      title: "Halo, saya",
-      name: "Muhammad Hafizh",
-      role: "Web Developer",
-      graduateFrom: "lulusan",
-      campus: "Politeknik Negeri Medan",
+      greeting: "Halo, saya Muhammad Hafizh! Saya seorang Web Developer lulusan Politeknik Negeri Medan.",
       bio: "Berpengalaman dalam merancang dan membangun aplikasi web interaktif, sistem manajemen proyek kolaboratif, serta platform Learning Management System (LMS). Berdedikasi untuk menciptakan solusi digital yang efisien, terstruktur, dan mudah digunakan.",
       btnProjects: "Lihat Proyek Utama",
       btnExperience: "Pengalaman",
@@ -119,11 +115,7 @@ export const translations = {
     },
     hero: {
       introBadge: "INTRODUCTION",
-      title: "Hello, I'm",
-      name: "Muhammad Hafizh",
-      role: "Web Developer",
-      graduateFrom: "graduate from",
-      campus: "State Polytechnic of Medan",
+      greeting: "Hello, I'm Muhammad Hafizh! I'm a Web Developer graduated from State Polytechnic of Medan.",
       bio: "Experienced in designing and building interactive web applications, collaborative project management systems, and Learning Management Systems (LMS). Dedicated to creating efficient, well-structured, and user-friendly digital solutions.",
       btnProjects: "View Featured Projects",
       btnExperience: "Experience",
@@ -209,11 +201,7 @@ export const translations = {
     },
     hero: {
       introBadge: "مقدمة تعريفية",
-      title: "مرحباً، أنا",
-      name: "محمد حفيظ",
-      role: "مطور ويب (Web Developer)",
-      graduateFrom: "خريج",
-      campus: "بوليتكنك ولاية ميدان",
+      greeting: "مرحباً، أنا محمد حفيظ! أنا مطور ويب خريج بوليتكنك ولاية ميدان.",
       bio: "خبير في تصميم وتطوير تطبيقات الويب التفاعلية، وأنظمة إدارة المشاريع الجماعية، ومنصات أنظمة إدارة التعلم (LMS). ملتزم بتقديم حلول رقمية فعالة ومنظمة وسهلة الاستخدام.",
       btnProjects: "عرض المشاريع الرئيسية",
       btnExperience: "الخبرات العملية",
@@ -299,11 +287,7 @@ export const translations = {
     },
     hero: {
       introBadge: "INTRODUCCIÓN",
-      title: "Hola, soy",
-      name: "Muhammad Hafizh",
-      role: "Desarrollador Web",
-      graduateFrom: "graduado de",
-      campus: "Politécnico Estatal de Medan",
+      greeting: "¡Hola, soy Muhammad Hafizh! Soy un Desarrollador Web graduado del Politécnico Estatal de Medan.",
       bio: "Experiencia en el diseño y desarrollo de aplicaciones web interactivas, sistemas de gestión de proyectos colaborativos y plataformas de gestión del aprendizaje (LMS). Dedicado a crear soluciones digitales eficientes, estructuradas y fáciles de usar.",
       btnProjects: "Ver Proyectos Destacados",
       btnExperience: "Experiencia",
@@ -389,11 +373,7 @@ export const translations = {
     },
     hero: {
       introBadge: "个人简介",
-      title: "您好，我是",
-      name: "Muhammad Hafizh",
-      role: "Web 全栈开发工程师",
-      graduateFrom: "毕业于",
-      campus: "棉兰国立理工学院",
+      greeting: "您好，我是 Muhammad Hafizh！我是一名毕业于棉兰国立理工学院的 Web 全栈开发工程师。",
       bio: "专注于设计与构建交互式 Web 应用程序、团队协同项目管理系统以及在线学习管理系统 (LMS)。致力于打造高效、结构严谨且体验出色的数字化解决方案。",
       btnProjects: "查看核心项目",
       btnExperience: "工作经验",

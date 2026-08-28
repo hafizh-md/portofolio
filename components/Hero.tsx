@@ -16,9 +16,7 @@ export default function Hero() {
             {t.hero.introBadge}
           </h1>
           <p className="text-lg sm:text-xl text-slate-600 leading-relaxed font-normal max-w-xl">
-            {t.hero.title} <strong className="text-slate-900 font-bold">{t.hero.name}</strong>! {t.hero.role && (
-              <> Saya seorang <strong className="text-slate-900 font-bold">{t.hero.role}</strong> {t.hero.graduateFrom} <strong className="text-slate-900 font-bold">{t.hero.campus}</strong>. </>
-            )}
+            <strong className="text-slate-900 font-bold">{t.hero.greeting}</strong>{" "}
             {t.hero.bio}
           </p>
 
