@@ -17,7 +17,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 export default function EduSoftware() {
   const [activeTab, setActiveTab] = useState("All");
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const categories = [
     { key: "All", label: t.eduSoftware.categories.all },
@@ -26,10 +26,40 @@ export default function EduSoftware() {
     { key: "Tools", label: t.eduSoftware.categories.tools },
   ];
 
+  const getSubcategory = (key: string) => {
+    const isId = language === "id";
+    const isAr = language === "ar";
+    const isEs = language === "es";
+    const isZh = language === "zh";
+
+    switch (key) {
+      case "vscode":
+        return isId ? "IDE & Code Editor" : isAr ? "محرر أكواد وبيئة تطوير" : isEs ? "Editor de Código e IDE" : isZh ? "代码编辑器与集成开发环境" : "IDE & Code Editor";
+      case "figma":
+        return isId ? "Desain UI/UX" : isAr ? "تصميم واجهات المستخدم UI/UX" : isEs ? "Diseño UI/UX" : isZh ? "UI/UX 原型与界面设计" : "UI/UX Design";
+      case "laravel":
+        return isId ? "PHP Framework" : isAr ? "إطار عمل PHP" : isEs ? "Framework de PHP" : isZh ? "PHP Web 开发框架" : "PHP Framework";
+      case "php":
+        return isId ? "Bahasa Backend" : isAr ? "لغة برمجة خلفية (Backend)" : isEs ? "Lenguaje Backend" : isZh ? "服务端编程语言" : "Backend Language";
+      case "javascript":
+        return isId ? "Bahasa Pemrograman" : isAr ? "لغة برمجة الويب" : isEs ? "Lenguaje de Programación" : isZh ? "核心编程语言" : "Programming Language";
+      case "xampp":
+        return isId ? "Web Server Lokal" : isAr ? "خادم ويب محلي" : isEs ? "Servidor Web Local" : isZh ? "本地集成 Web 环境" : "Local Web Server";
+      case "mysql":
+        return isId ? "Sistem Basis Data" : isAr ? "نظام إدارة قواعد البيانات" : isEs ? "Sistema de Base de Datos" : isZh ? "关系型数据库系统" : "Database System";
+      case "tailwind":
+        return isId ? "CSS Framework" : isAr ? "إطار عمل CSS" : isEs ? "Framework de CSS" : isZh ? "现代 CSS 工具类框架" : "CSS Framework";
+      case "git":
+        return isId ? "Version Control" : isAr ? "نظام إدارة الإصدارات (Git)" : isEs ? "Control de Versiones (Git)" : isZh ? "分布式版本控制系统" : "Version Control";
+      default:
+        return "";
+    }
+  };
+
   const softwareList = [
     {
+      id: "vscode",
       name: "VS Code",
-      category: "IDE & Editor",
       type: "Tools",
       icon: VscVscode,
       brandColor: "#007ACC",
@@ -38,8 +68,8 @@ export default function EduSoftware() {
       glowColor: "hover:shadow-[#007ACC]/25"
     },
     {
+      id: "figma",
       name: "Figma",
-      category: "UI/UX Design",
       type: "Tools",
       icon: SiFigma,
       brandColor: "#F24E1E",
@@ -48,8 +78,8 @@ export default function EduSoftware() {
       glowColor: "hover:shadow-[#F24E1E]/25"
     },
     {
+      id: "laravel",
       name: "Laravel",
-      category: "PHP Framework",
       type: "Frameworks",
       icon: SiLaravel,
       brandColor: "#FF2D20",
@@ -58,8 +88,8 @@ export default function EduSoftware() {
       glowColor: "hover:shadow-[#FF2D20]/25"
     },
     {
+      id: "php",
       name: "PHP",
-      category: "Backend Language",
       type: "Languages",
       icon: SiPhp,
       brandColor: "#777BB4",
@@ -68,8 +98,8 @@ export default function EduSoftware() {
       glowColor: "hover:shadow-[#777BB4]/25"
     },
     {
+      id: "javascript",
       name: "JavaScript",
-      category: "Programming Language",
       type: "Languages",
       icon: SiJavascript,
       brandColor: "#F7DF1E",
@@ -79,8 +109,8 @@ export default function EduSoftware() {
       glowColor: "hover:shadow-[#F7DF1E]/25"
     },
     {
+      id: "xampp",
       name: "XAMPP",
-      category: "Local Web Server",
       type: "Tools",
       icon: SiXampp,
       brandColor: "#FB7A24",
@@ -89,8 +119,8 @@ export default function EduSoftware() {
       glowColor: "hover:shadow-[#FB7A24]/25"
     },
     {
+      id: "mysql",
       name: "MySQL",
-      category: "Database System",
       type: "Tools",
       icon: SiMysql,
       brandColor: "#4479A1",
@@ -99,8 +129,8 @@ export default function EduSoftware() {
       glowColor: "hover:shadow-[#4479A1]/25"
     },
     {
+      id: "tailwind",
       name: "Tailwind CSS",
-      category: "Styling Framework",
       type: "Frameworks",
       icon: SiTailwindcss,
       brandColor: "#06B6D4",
@@ -109,8 +139,8 @@ export default function EduSoftware() {
       glowColor: "hover:shadow-[#06B6D4]/25"
     },
     {
+      id: "git",
       name: "Git",
-      category: "Version Control",
       type: "Tools",
       icon: SiGit,
       brandColor: "#F05032",
@@ -221,7 +251,7 @@ export default function EduSoftware() {
                         {item.name}
                       </h4>
                       <p className="text-[11px] text-slate-500 font-medium truncate">
-                        {item.category}
+                        {getSubcategory(item.id)}
                       </p>
                     </div>
                   </div>
